@@ -1,0 +1,38 @@
+:root { color-scheme: light dark; --fondo:#f6f5f2; --hoja:#fff; --tinta:#1d2321; --suave:#5d6864; --linea:#dcdfdb; --marca:#0b6b57; --sobre:#fff; --cnl:#1f4e96; --jpb:#0b6b57; --duda:#8a5300; --alerta:#a52a21; --mia:#dcefe8 }
+@media (prefers-color-scheme: dark) { :root { --fondo:#131716; --hoja:#1c2120; --tinta:#eef1ef; --suave:#a3aea9; --linea:#343b39; --marca:#5cc7ab; --sobre:#0c1a16; --cnl:#8db6f2; --jpb:#5cc7ab; --duda:#eab363; --alerta:#f2948b; --mia:#21423a } }
+* { box-sizing:border-box } [hidden] { display:none !important }
+body { margin:0; background:var(--fondo); color:var(--tinta); font:16px/1.45 system-ui,sans-serif }
+h1 { font-size:1.25rem; margin:0 } h2 { font-size:1.15rem; margin:0 }
+button,input,select,textarea { font:inherit; color:inherit; background:var(--hoja); border:1px solid var(--linea); border-radius:8px; padding:.6rem .8rem; min-height:44px }
+button { cursor:pointer } button:disabled { opacity:.5; cursor:default }
+.principal { background:var(--marca); color:var(--sobre); border-color:var(--marca); font-weight:600 }
+:focus-visible { outline:3px solid var(--marca); outline-offset:2px }
+#entrada { max-width:340px; margin:18vh auto 0; padding:1rem; display:grid; gap:.7rem }
+#error-entrada { color:var(--alerta); margin:0 }
+#panel { display:grid; grid-template-columns:360px minmax(0,1fr); height:100dvh }
+#lista { border-right:1px solid var(--linea); overflow:auto; background:var(--hoja) }
+#lista header { display:flex; justify-content:space-between; align-items:center; padding:1rem }
+#filtros { display:flex; gap:.4rem; overflow-x:auto; padding:.2rem 1rem .8rem }
+#filtros button { white-space:nowrap; border-radius:99px; padding:.4rem .8rem }
+#filtros button[aria-pressed=true] { background:var(--tinta); color:var(--hoja) }
+#conversaciones { list-style:none; margin:0; padding:0 }
+#conversaciones button { width:100%; text-align:left; border:0; border-top:1px solid var(--linea); border-radius:0; padding:.8rem 1rem; display:grid; gap:.2rem }
+#conversaciones button[aria-current=true] { background:var(--mia) }
+.fila { display:flex; justify-content:space-between; gap:.6rem; align-items:center } .fila strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.previa { color:var(--suave); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.92rem }
+.etiqueta { font-size:.8rem; font-weight:600; border:1px solid; border-radius:99px; padding:.05rem .55rem; white-space:nowrap }
+.CNL { color:var(--cnl) } .JPB { color:var(--jpb) } .duda { color:var(--duda) } .alerta { color:var(--alerta) }
+#detalle { overflow:auto; padding:1rem 1.2rem 2rem; display:grid; gap:1rem; align-content:start }
+#detalle > * { max-width:760px; width:100% }
+.vacio,.nota { color:var(--suave) } .nota { font-size:.92rem; margin:0 }
+.chat { display:grid; gap:.45rem }
+.globo { max-width:85%; width:fit-content; padding:.5rem .8rem; border-radius:12px; background:var(--hoja); border:1px solid var(--linea); white-space:pre-wrap; overflow-wrap:anywhere }
+.globo.jpb { justify-self:end; background:var(--mia) } .globo small { display:block; color:var(--suave); font-size:.78rem }
+.tarjeta { background:var(--hoja); border:1px solid var(--linea); border-radius:12px; padding:1rem; display:grid; gap:.7rem }
+.tarjeta textarea { width:100%; min-height:130px; resize:vertical }
+.tarjeta ul { margin:0; padding-left:1.2rem }
+.botones { display:flex; flex-wrap:wrap; gap:.6rem }
+.campos { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem } .campos label { display:grid; gap:.25rem; font-size:.9rem; color:var(--suave) } .campos input,.campos select { color:var(--tinta); width:100% }
+.volver { display:none; width:fit-content }
+#aviso { position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); width:max-content; max-width:92vw; background:var(--tinta); color:var(--hoja); padding:.7rem 1rem; border-radius:10px; margin:0 }
+@media (max-width:760px) { #panel { grid-template-columns:1fr } #lista { border:0 } #detalle { display:none } .abierta #lista { display:none } .abierta #detalle { display:grid } .volver { display:block } }
