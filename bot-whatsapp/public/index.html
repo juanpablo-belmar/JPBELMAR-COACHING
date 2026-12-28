@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mis leads</title>
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+<form id="entrada" hidden>
+  <h1>Mis leads</h1>
+  <label for="clave">Tu clave</label>
+  <input id="clave" type="password" autocomplete="current-password" required>
+  <button class="principal">Entrar</button>
+  <p id="error-entrada" role="alert"></p>
+</form>
+<main id="panel" hidden>
+  <section id="lista">
+    <header><h1>Mis leads</h1><button id="actualizar" type="button">Actualizar</button></header>
+    <nav id="filtros" aria-label="Filtros"></nav>
+    <ul id="conversaciones"></ul>
+  </section>
+  <section id="detalle" aria-live="polite"><p class="vacio">Elige una conversación.</p></section>
+</main>
+<p id="aviso" role="status" hidden></p>
+<script src="/panel.js" type="module"></script>
+</body>
+</html>
