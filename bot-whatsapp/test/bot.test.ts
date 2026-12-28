@@ -189,7 +189,7 @@ test('puente de Google: identifica, protege la clave y no entrega temas sin comp
   assert.equal(pedir({ clave: 'mala', accion: 'contexto' }).ok, false)
   const de = (telefono: string) => pedir({ accion: 'contexto', telefono }).datos
   assert.deepEqual([de('+56911111111').contacto.base, de('56922222222').contacto.nombre], ['CNL', 'Luz'])
-  assert.equal(de('+56933333333').contacto.programas, 'Congreso agosto 2023')
+  assert.deepEqual([de('+56933333333').contacto.programas, de('+56933333333').contacto.base], ['Congreso Educación Diferencial 2023', 'JPB'])
   assert.equal(de('+56944444444').contacto.origen, 'agenda')
   const nuevo = de('+56955555555')
   assert.equal(nuevo.contacto.origen, 'nuevo')

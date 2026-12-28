@@ -53,7 +53,7 @@ function contacto_(telefono) {
   var tel = digitos_(telefono), filas = filas_('Contactos', 16), i = buscarFila_(filas, tel);
   if (i >= 0) return { origen: 'base', nombre: filas[i][0], estado: filas[i][5], programas: filas[i][6], base: filas[i][7] };
   var congreso = tel ? filas_('Congreso 2023', 2).filter(function (f) { return digitos_(f[1]) === tel; })[0] : null;
-  if (congreso) return { origen: 'base', nombre: congreso[0], estado: 'Por clasificar', programas: 'Congreso agosto 2023', base: 'Por confirmar' };
+  if (congreso) return { origen: 'base', nombre: congreso[0], estado: 'Por clasificar', programas: 'Congreso Educación Diferencial 2023', base: 'JPB' };
   var enAgenda = tel && filas_('Agenda sin clasificar', 1).some(function (f) { return digitos_(f[0]) === tel; });
   return { origen: enAgenda ? 'agenda' : 'nuevo', nombre: '', estado: enAgenda ? 'Por clasificar' : 'Nuevo', programas: '', base: 'Por confirmar' };
 }
